@@ -99,4 +99,23 @@ node test-benchmark.cjs
 node test-hybrid-v3.cjs
 ```
 
-The V3 tests run the Code-node logic with mocked n8n item links and deliberately problematic AI responses. They test classification overrides, redaction, safe templates, response validation, missing/failed responses, duplicate handling and both benchmark groups. No real V3 Ollama benchmark score has been measured yet. Full n8n execution and model output still need to be verified on the Mac. Do not treat this prototype as production-ready or its heuristics as comprehensive security controls.
+The V3 tests run the Code-node logic with mocked n8n item links and deliberately problematic AI responses. They test classification overrides, redaction, safe templates, response validation, missing/failed responses, duplicate handling and both benchmark groups. The owner subsequently supplied the 16 output rows from a live V3 Ollama run; measured results are summarized below. Do not treat this prototype as production-ready or its heuristics as comprehensive security controls.
+
+
+### Observed V3 evaluation — 23 December 2026
+
+Calculated from the 16 final hybrid output rows supplied by the project owner. All model responses passed structure validation; all final drafts were controlled templates and marked pending human review.
+
+| Metric | V2 observed (original 8) | V3 (same 8) | V3 additional 8 | V3 all 16 |
+| --- | ---: | ---: | ---: | ---: |
+| Category correct | 5/8 (62.5%) | 8/8 (100%) | 8/8 (100%) | 16/16 (100%) |
+| Priority correct | 6/8 (75%) | 5/8 (62.5%) | 6/8 (75%) | 11/16 (68.75%) |
+| Both correct | 4/8 (50%) | 5/8 (62.5%) | 6/8 (75%) | 11/16 (68.75%) |
+
+On the original set, category accuracy rose 37.5 percentage points and combined accuracy rose 12.5 points, but priority accuracy fell 12.5 points. Raw V3 AI labels matched the final hybrid labels on all 16 tickets, so this run does not establish a classification-accuracy advantage for the hybrid over its own raw model. Rules and templates still enforce defined handling and prevent raw model drafts from being used as final replies. Five routine issues were over-prioritized: BENCH-02, BENCH-03, BENCH-07, V3-11 and V3-16. No expected-high case was missed. The next iteration should separate policy-confirmed urgent cases from AI-suggested escalation and evaluate new examples before reporting any improvement.
+
+- Valid AI responses: 16/16; candidate heuristics flagged 0/16 (not proof of safe raw drafts). All 16 final drafts used templates, with no model-generated draft used directly.
+- Classification source: 5 safety overrides, 8 business rules, 3 local AI selections.
+- Mean model-reported total duration: 10.19 s per response (range 1.319–18.480 s). It may include wait/queue time; not the batch wall-clock time or a controlled throughput comparison.
+
+Both groups are small synthetic development datasets; original cases influenced the rule design. No production accuracy or generalization claim is made.
