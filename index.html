@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Garv Mehta — Developer</title>
+    <title>Garv Mehta — CSE Student &amp; Developer Portfolio</title>
+    <meta name="description" content="Garv Mehta, first-year CSE student in Bengaluru. Web development, automation prototypes and programming projects.">
 
     <style>
 
@@ -956,6 +957,10 @@
             }
         }
 
+        .project-tech { flex-wrap: wrap; }
+        .project-links { display: flex; flex-wrap: wrap; gap: 12px 20px; margin-top: 20px; }
+        .project-links a { color: var(--accent2); text-decoration: underline; text-underline-offset: 4px; font-size: 15px; }
+        a:focus-visible { outline: 2px solid var(--accent2); outline-offset: 4px; }
     </style>
 </head>
 
@@ -1031,10 +1036,7 @@
 
                 <p class="hero-small-text">
 
-                    I'm a first-year Computer Science student
-                    exploring software development, AI/ML,
-                    robotics and the web. This is my digital
-                    space for the things I'm learning and building.
+                    I'm a first-year Computer Science student at Scaler School of Technology, Bengaluru, also pursuing foundation-level coursework in the IIT Madras BS programme. I’m looking for opportunities to learn through practical web development and AI automation projects.
 
                 </p>
 
@@ -1069,7 +1071,7 @@
                     <!-- Replace profile.jpg with your photo -->
 
                     <img
-                        src="/Users/apple/Downloads/profile.jpg"
+                        src="./profile.jpg"
                         alt="Garv Mehta"
                         class="profile-image"
                     >
@@ -1146,8 +1148,7 @@
 
                     <p>
                         <strong>Currently</strong><br>
-                        Learning Java, HTML, CSS and
-                        programming fundamentals.
+                        Learning Java, HTML, CSS, Git and programming fundamentals; beginning Python and workflow automation.
                     </p>
 
                     <p>
@@ -1223,108 +1224,51 @@
             </div>
 
             <h2 class="section-title">
-                Things I've built.
+                Projects &amp; prototypes
             </h2>
 
             <div class="projects">
-
                 <article class="project">
-
-                    <span class="project-number">
-                        01
-                    </span>
-
-                    <h3>
-                        Responsive Website
-                    </h3>
-
-                    <p>
-                        A responsive website built using
-                        HTML, CSS, Flexbox, Grid and
-                        responsive design principles.
-                    </p>
-
-                    <div class="project-tech">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>GRID</span>
-                    </div>
-
+                    <h3>Support Ticket Triage &amp; Reply Draft</h3>
+                    <p>Learning prototype with two n8n workflows: a rule-based demo and a local AI draft workflow. Validates JSON output and requires human review; no automatic replies.</p>
+                    <div class="project-tech"><span>n8n</span><span>JavaScript</span><span>JSON</span><span>Ollama</span></div>
+                    <div class="project-links"><a href="https://github.com/garvmehta1/portfolio/tree/main/projects/n8n-ticket-triage">Workflow files &amp; setup →</a></div>
                 </article>
 
-
                 <article class="project">
-
-                    <span class="project-number">
-                        02
-                    </span>
-
-                    <h3>
-                        CSS Experiments
-                    </h3>
-
-                    <p>
-                        A collection of experiments exploring
-                        layouts, hover effects, transitions
-                        and CSS animations.
-                    </p>
-
-                    <div class="project-tech">
-                        <span>HTML</span>
-                        <span>CSS</span>
-                        <span>ANIMATION</span>
-                    </div>
-
+                    <h3>Small Business Websites</h3>
+                    <p>Portfolio website demos for small businesses, showcasing web layout, content organisation and responsive presentation.</p>
+                    <div class="project-tech"><span>HTML</span><span>CSS</span><span>Web design</span></div>
+                    <div class="project-links"><a href="https://github.com/garvmehta1/small-business-websites">Source code →</a><a href="https://garvmehta1.github.io/small-business-websites/">Live demos →</a></div>
                 </article>
 
-
                 <article class="project">
-
-                    <span class="project-number">
-                        03
-                    </span>
-
-                    <h3>
-                        Java Practice
-                    </h3>
-
-                    <p>
-                        Beginner Java programs covering
-                        conditions, loops, patterns and
-                        programming fundamentals.
-                    </p>
-
-                    <div class="project-tech">
-                        <span>JAVA</span>
-                        <span>LOGIC</span>
-                    </div>
-
+                    <h3>YaadSetu Care</h3>
+                    <p>Personal project exploring a web-based care and reminder experience. A portfolio prototype rather than a production healthcare service.</p>
+                    <div class="project-tech"><span>Web</span><span>Prototype</span></div>
+                    <div class="project-links"><a href="https://github.com/garvmehta1/yaadsetu-care">Source code →</a></div>
                 </article>
 
-
                 <article class="project">
-
-                    <span class="project-number">
-                        04
-                    </span>
-
-                    <h3>
-                        What's Next?
-                    </h3>
-
-                    <p>
-                        More projects are currently being
-                        built. The next one might involve
-                        AI, robotics or software development.
-                    </p>
-
-                    <div class="project-tech">
-                        <span>BUILDING</span>
-                        <span>SOON</span>
-                    </div>
-
+                    <h3>PieceProof</h3>
+                    <p>Early-stage prototype for inspecting second-hand board games and documenting missing components. Exploring the inspection workflow and reporting experience.</p>
+                    <div class="project-tech"><span>Web app</span><span>Product prototype</span></div>
+                    <div class="project-links"><a href="https://pieceproof.framedtulip64.chatgpt.site">Open prototype →</a></div>
                 </article>
 
+                <article class="project">
+                    <h3>Obstacle-Avoiding Robot</h3>
+                    <p>Student robotics project exploring autonomous obstacle detection with an ultrasonic sensor, Arduino and a motor driver.</p>
+                    <div class="project-tech"><span>Arduino</span><span>Sensors</span><span>Robotics</span></div>
+                    
+                </article>
+
+                <article class="project">
+                    <h3>KhetSaathi</h3>
+                    <p>Early-stage concept exploring a voice-first, vernacular assistant for discovering public welfare information. Voice interaction and reliability remain under development.</p>
+                    <div class="project-tech"><span>AI exploration</span><span>Accessibility</span><span>Concept</span></div>
+                    
+                </article>
             </div>
 
         </section>
@@ -1349,10 +1293,10 @@
             </p>
 
             <a
-                href="mailto:your-email@example.com"
+                href="https://github.com/garvmehta1"
                 class="contact-button"
             >
-                Get in touch →
+                View my GitHub profile →
             </a>
 
         </section>
