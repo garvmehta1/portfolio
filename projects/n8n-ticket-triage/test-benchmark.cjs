@@ -1,0 +1,34 @@
+const assert=require("node:assert/strict");
+const w=require("./benchmark-v2.json");
+const run=(name,items=[],lookup=()=>{throw Error("Unexpected lookup")})=>new Function("$input","$",w.nodes.find(n=>n.name===name).parameters.jsCode)({all:()=>items},lookup);
+const cases=run("Benchmark Tickets");
+assert.equal(cases.length,8);
+const requests=run("Prepare Benchmark",cases);
+assert.equal(requests.length,8);
+for(const [i,r] of requests.entries()){
+ assert.equal(r.pairedItem.item,i);
+ assert.equal(r.json.request.model,"llama3.2");
+ assert.equal(r.json.request.stream,false);
+ assert.equal(JSON.parse(r.json.request.messages[1].content).ticketId,r.json.ticketId);
+ assert.equal(Object.hasOwn(JSON.parse(r.json.request.messages[1].content),"expected"),false);
+}
+assert.throws(()=>run("Prepare Benchmark",[cases[0],cases[0]]),/Duplicate/);
+assert.throws(()=>run("Prepare Benchmark",[{json:{...cases[0].json,message:""}}]),/Invalid ticket/);
+const expectedResponse=r=>({json:{message:{content:JSON.stringify({...r.json.expected,summary:"Sample summary",draft:"Thanks for contacting us. We will review your inquiry."})},total_duration:123000000}});
+const lookup=(order)=>name=>({all:()=>requests,itemMatching:i=>requests[order[i]]});
+const reversed=requests.map((_,i)=>requests.length-1-i);
+const perfect=run("Compare Results",reversed.map(i=>expectedResponse(requests[i])),lookup(reversed))[0].json;
+assert.equal(perfect.totalTickets,8);
+assert.equal(perfect.ai.both.correct,8);
+assert.equal(perfect.validAiResponses,8);
+assert.equal(perfect.ruleBased.both.correct,4);
+assert.equal(perfect.rows[0].modelDurationMs,123);
+const mismatched=expectedResponse(requests[0]);mismatched.json.message.content=JSON.stringify({category:"general",priority:"normal",summary:"x",draft:"y"});
+const partial=run("Compare Results",[mismatched,{json:{message:{content:"bad JSON"}}},{json:{error:"request failed"}},{json:{message:{content:JSON.stringify({category:"bad",priority:"normal",summary:"x",draft:"y"})}}}],lookup([0,1,2,3]))[0].json;
+assert.equal(partial.failedAiResponses,7);
+assert.equal(partial.ai.both.correct,0);
+assert.equal(partial.validAiResponses,1);
+assert.ok(partial.rows.every(r=>r.requiresHumanReview));
+assert.equal(partial.rows[4].ai.error,"Missing AI response");
+assert.throws(()=>run("Compare Results",[expectedResponse(requests[0]),expectedResponse(requests[0])],lookup([0,0])),/Duplicate response/);
+console.log("PASS: 8 cases; baseline 4/8 exact label pairs; mocked AI scoring, response reordering, missing/failed/malformed outputs, duplicate checks and human-review flags");
