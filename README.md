@@ -4,7 +4,7 @@ First-year CSE student at Scaler School of Technology, Bengaluru, and IIT Madras
 
 ## Projects
 
-- [Support Ticket Triage & Reply Draft](projects/n8n-ticket-triage/README.md) — n8n learning prototype; includes offline and local-AI workflow templates, setup and logic tests.
+- [Ticket Studio — V4 AI Support Desk](projects/n8n-ticket-triage/v4/README.md) — local-first web dashboard, n8n webhook, Ollama, safety gates and persistent human review. [Earlier workflows and benchmarks](projects/n8n-ticket-triage/README.md).
 - [Small Business Websites](https://github.com/garvmehta1/small-business-websites) — website demos and front-end practice.
 - [YaadSetu Care](https://github.com/garvmehta1/yaadsetu-care) — web-based care/reminder prototype.
 - [PieceProof](https://pieceproof.framedtulip64.chatgpt.site) — board-game inspection prototype.
