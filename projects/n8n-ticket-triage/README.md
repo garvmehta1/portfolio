@@ -119,3 +119,8 @@ On the original set, category accuracy rose 37.5 percentage points and combined 
 - Mean model-reported total duration: 10.19 s per response (range 1.319–18.480 s). It may include wait/queue time; not the batch wall-clock time or a controlled throughput comparison.
 
 Both groups are small synthetic development datasets; original cases influenced the rule design. No production accuracy or generalization claim is made.
+
+
+## Version 4 — Ticket Studio dashboard
+
+[Open Version 4 documentation](v4/README.md) · [Import the webhook workflow](v4/webhook-v4.json). The local dashboard adds a persistent review queue, controlled templates, explicit approve/reject decisions, and separates policy-confirmed urgency from AI-suggested escalation. An offline browser demo is also available; no messages are sent. Code and mocked HTTP regression tests passed; live n8n/Ollama execution and browser visual testing remain to be verified. V1–V3 remain unchanged.
