@@ -1,0 +1,71 @@
+{
+  "name": "Support ticket triage — rule-based demo",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b08f1af1-87a5-48f6-98ba-f6336d05d800",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{ticketId:\"DEMO-001\",message:\"My invoice shows duplicate charges and I need help.\"}}];"
+      },
+      "id": "b08f1af1-87a5-48f6-98ba-f6336d05d801",
+      "name": "Sample Ticket",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) throw new Error(\"Expected exactly one ticket\");\nconst {ticketId, message} = items[0].json;\nif (typeof ticketId !== \"string\" || !ticketId.trim() || ticketId.length > 100 || typeof message !== \"string\" || !message.trim() || message.length > 4000) throw new Error(\"Invalid ticket: expected ID and nonempty message (max 4000 characters)\");\nconst ticket = {ticketId:ticketId.trim(),message:message.trim()};\nconst m=ticket.message.toLowerCase();\nlet category=\"general\",priority=\"normal\";\nif (/security|hacked|unauthorized|password|login|sign in|locked out/.test(m)) category=\"account\";\nelse if (/invoice|bill|payment|charge|refund/.test(m)) category=\"billing\";\nelse if (/bug|crash|error|broken|not working/.test(m)) category=\"technical\";\nif (/duplicate charge|paid twice|unauthorized|hacked|locked out|security|data loss/.test(m)) priority=\"high\";\nreturn [{json:{ticketId:ticket.ticketId,category,priority,summary:ticket.message.slice(0,200),draft:\"Thanks for reaching out. Our team will review your \"+category+\" concern and follow up with the next steps. Please do not share passwords or payment details.\",requiresHumanReview:true,mode:\"rule-based-demo\"}}];"
+      },
+      "id": "b08f1af1-87a5-48f6-98ba-f6336d05d802",
+      "name": "Validate & Triage",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Sample Ticket",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Sample Ticket": {
+      "main": [
+        [
+          {
+            "node": "Validate & Triage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
