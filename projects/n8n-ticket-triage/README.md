@@ -74,3 +74,29 @@ Mean Ollama-reported total duration: approximately 6.98 seconds per ticket (not 
 The AI recognized the export freeze and suspected unauthorized access, but misclassified the duplicate charge, password reset and subscription pricing examples; it also under-prioritized duplicate charges and account lockout. The baseline correctly recognized the duplicate charge and password reset. Neither method won on combined accuracy in this small sample.
 
 **Draft review findings:** One AI draft requested account credentials, another claimed support was available 24/7 without evidence, and a password-reset draft implied a reset link existed. These drafts must not be sent. Schema validation alone did not detect those errors. Future work should enforce safe response templates, block credential requests and unsupported claims, and route security and billing edge cases to human review. These results are a demonstration on a small synthetic test set, not a claim of production accuracy.
+
+
+## Version 3 — hybrid classification and safer drafts
+
+**Files:** [hybrid-v3.json](hybrid-v3.json) (single ticket), [benchmark-v3.json](benchmark-v3.json) (16-ticket comparison), [test-hybrid-v3.cjs](test-hybrid-v3.cjs) (mocked regression tests). Existing V1 and V2 workflows are preserved.
+
+### Run on the Mac
+
+Keep local n8n and Ollama running with `llama3.2` installed. Import each JSON as a separate new workflow, then execute manually. The single-ticket demo can be inspected at **Hybrid Classify & Safe Draft**. The benchmark runs 16 local model requests, one at a time; allow a few minutes. Inspect **Compare V2 and V3** in JSON view, or copy its output for analysis.
+
+### Design
+
+- Explicit high-priority business rules cover suspected account compromise, account lockout, duplicate payment and data loss. Strong, unambiguous category rules win over contradictory model predictions. The LLM helps resolve ambiguous and otherwise unmatched tickets; failures fall back to rules and human review.
+- The model still proposes a category, priority and candidate draft, but only an allowlisted, category-specific response template is exposed as the final draft. Raw model drafts are never used as final replies. Limited heuristics flag possible credential requests, claims about availability or timing, and unsupported completed actions. These flags are not comprehensive; deterministic templates are the actual output safeguard.
+- Limited redaction covers email addresses and some labelled secrets before inference. Use fictional tickets only: redaction does not cover all personal information or secrets. Neither workflow sends messages, approves cases, modifies external systems or runs automatically. The approval status is a data field set to pending, not an approval-management UI.
+- The same eight V2 examples are scored against the owner-provided observed V2 labels (5/8 category, 6/8 priority, 4/8 both). Eight additional synthetic cases are scored separately; they are development checks, not an independent holdout. Model inputs never contain expected labels or V2 results. The eight original examples informed the V3 rules, so an improved score on them would not establish generalization. The report also shows raw AI accuracy, rule overrides, AI-selected classifications, failed responses, flagged candidate drafts and model-reported timing.
+
+### Verification
+
+```sh
+node test-workflows.cjs
+node test-benchmark.cjs
+node test-hybrid-v3.cjs
+```
+
+The V3 tests run the Code-node logic with mocked n8n item links and deliberately problematic AI responses. They test classification overrides, redaction, safe templates, response validation, missing/failed responses, duplicate handling and both benchmark groups. No real V3 Ollama benchmark score has been measured yet. Full n8n execution and model output still need to be verified on the Mac. Do not treat this prototype as production-ready or its heuristics as comprehensive security controls.
