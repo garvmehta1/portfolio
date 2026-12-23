@@ -44,3 +44,15 @@ The tests exercise graph structure, JavaScript classification, validation, reque
 ## Learning goals
 
 Workflow design, JavaScript data transformations, JSON validation, HTTP requests, structured model responses and human-in-the-loop review. AI output structure validation does not guarantee factual accuracy or safety.
+
+## Version 2 — batch evaluation
+
+[benchmark-v2.json](benchmark-v2.json) compares the original rule-based classifier with the local AI classifier (with an explicit label policy) across eight fictional support tickets. It is a separate workflow; your original files remain unchanged.
+
+1. Keep Ollama running with `llama3.2` already downloaded.
+2. Import `benchmark-v2.json` as a new workflow and execute manually. Requests are batched one at a time; allow time for eight inferences.
+3. Open **Compare Results**, choose JSON output, and inspect `ruleBased`, `ai`, `validAiResponses` and `rows`. Review each draft yourself. No replies are sent.
+
+The report scores category, priority and both labels together, with all eight cases in each denominator. Invalid/missing AI responses are counted as incorrect. The expected labels are assigned by hand and are not included in model requests. The synthetic dataset is intentionally small, with examples where simple keyword rules can miss the intent. It is not representative of production traffic and does not measure draft quality. Results may vary with the local model. Model-reported duration is shown per ticket where available.
+
+Run the additional mocked tests with `node test-benchmark.cjs`. The original two workflows were observed completing successfully in the local n8n editor on 23 December 2026. Version 2 JavaScript logic was tested using mocked responses; its full n8n/Ollama batch execution remains to be verified on the Mac. No actual AI accuracy score is claimed yet.
