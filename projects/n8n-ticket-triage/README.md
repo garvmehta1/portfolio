@@ -55,4 +55,22 @@ Workflow design, JavaScript data transformations, JSON validation, HTTP requests
 
 The report scores category, priority and both labels together, with all eight cases in each denominator. Invalid/missing AI responses are counted as incorrect. The expected labels are assigned by hand and are not included in model requests. The synthetic dataset is intentionally small, with examples where simple keyword rules can miss the intent. It is not representative of production traffic and does not measure draft quality. Results may vary with the local model. Model-reported duration is shown per ticket where available.
 
-Run the additional mocked tests with `node test-benchmark.cjs`. The original two workflows were observed completing successfully in the local n8n editor on 23 December 2026. Version 2 JavaScript logic was tested using mocked responses; its full n8n/Ollama batch execution remains to be verified on the Mac. No actual AI accuracy score is claimed yet.
+Run the additional mocked tests with `node test-benchmark.cjs`. The original two workflows were observed completing successfully in the local n8n editor on 23 December 2026. Version 2's logic tests passed, and the full eight-ticket batch was observed completing on the Mac on 23 December 2026. The results below are calculated from the eight local Ollama responses shared by the project owner.
+
+
+### Observed evaluation — 23 December 2026
+
+Model: Llama 3.2 via local Ollama; eight synthetic tickets, hand-labelled expected categories and priorities.
+
+| Metric | Rule-based baseline | Local AI |
+| --- | --- | --- |
+| Category correct | 4/8 (50%) | 5/8 (62.5%) |
+| Priority correct | 6/8 (75%) | 6/8 (75%) |
+| Both correct | 4/8 (50%) | 4/8 (50%) |
+| Structurally valid AI responses | — | 8/8 |
+
+Mean Ollama-reported total duration: approximately 6.98 seconds per ticket (not the total batch wall-clock time).
+
+The AI recognized the export freeze and suspected unauthorized access, but misclassified the duplicate charge, password reset and subscription pricing examples; it also under-prioritized duplicate charges and account lockout. The baseline correctly recognized the duplicate charge and password reset. Neither method won on combined accuracy in this small sample.
+
+**Draft review findings:** One AI draft requested account credentials, another claimed support was available 24/7 without evidence, and a password-reset draft implied a reset link existed. These drafts must not be sent. Schema validation alone did not detect those errors. Future work should enforce safe response templates, block credential requests and unsupported claims, and route security and billing edge cases to human review. These results are a demonstration on a small synthetic test set, not a claim of production accuracy.
